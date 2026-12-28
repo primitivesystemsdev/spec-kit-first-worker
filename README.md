@@ -9,6 +9,8 @@ First Worker is a [Spec Kit extension](https://github.com/github/spec-kit/blob/v
 from Primitive Systems. It adds one planning command and no hooks.
 You can use the decision guide without a Primitive account or Node.js.
 
+Already chose a local worker? [Run a Next.js report and test recovery](#from-a-local-worker-plan-to-a-nextjs-report).
+
 ## Try the decision offline
 
 With a local checkout and Node.js, [run the two-case check](references/trial.md#check-a-placement)
@@ -90,6 +92,59 @@ exercise downloads a package and writes a local queue after approval.
 To remove the extension, review local changes first and run
 `specify extension remove first-worker`. Keep the original forecast folder
 if you need to [check an earlier save](references/trial.md#recover-the-original-forecast).
+
+## From a local worker plan to a Next.js report
+
+After [planning one report](#plan-one-report) with First Worker 1.0.0,
+try this if the app and worker can share a private persistent disk.
+A customer asks for December, loses the reply and comes back to a form
+showing November. Recovery must still produce December. Both files are
+4,107 bytes, so checking the size alone would miss a swap.
+
+**Already tried this starter?** Check **Recent exports** in the original
+checkout and browser session. [Recover the saved request][lost-reply]
+by its ID. **Generate CSV** starts a new request.
+
+### Run a new example
+
+Download [this starter revision][starter] into a fresh private directory
+outside your app and npm workspaces. Older copies may only support November.
+Review `first-export.mjs` and run `node first-export.mjs` from the starter
+root with Node 24.24.0 on macOS or Linux. Two worker threads take turns
+reading a temporary SQLite queue. Expect one saved CSV and a second
+owner denied. This offline check doesn't run Next.js.
+
+To run the [TypeScript job][report], review the [setup and trust checks][setup]
+first. With approval and npm 11, run `node setup.mjs --check` from that
+same fresh starter root. It replaces `node_modules`, downloads and verifies
+the SDK and CLI, builds the app and runs the tests on loopback. It exits
+after the check. No cloud account is needed.
+
+Look for `Verified SDK and CLI 0.2.0`. The [restart test][restart] should
+report `"lostResponseRecovered":true`, `"workerWrites":1` and `"bytes":4107`.
+To see the [changed-month case][reader] by name after setup, run
+`node --test reader.test.mjs`. Look for “a lost December reply stays with
+December after changing the picker”.
+
+### Take the result back to Spec Kit
+
+Request this failure test explicitly in your spec. After planning,
+give the tasks step (`$speckit-tasks` in Codex) these two examples.
+Adapt the IDs and paths to your story.
+
+- [ ] T012 [US1] In `reader.test.mjs` and `verify.mjs`, drop the December reply after acceptance. Reuse the ID for November and expect 409. Recover the original ID after restart and check all 200 rows are December. Expect one saved file and 404 for a different owner.
+- [ ] T013 [US1] In `app/api/exports/route.ts`, save owner, request ID, month and job revision before submission. Reuse the idempotency key and saved input for `jobs/report.ts`. Verify the digest for the saved month before serving the file.
+
+Record the starter result separately. Keep your tasks open until the
+same test passes in your app with its own authentication and storage.
+Measure the real deadline there.
+
+[starter]: https://github.com/primitivesystemsdev/nextjs-background-jobs/tree/1adc9c4250c9dd6bfd389babc398201da7b51d2c
+[setup]: https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/1adc9c4250c9dd6bfd389babc398201da7b51d2c/README.md#run-locally
+[lost-reply]: https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/1adc9c4250c9dd6bfd389babc398201da7b51d2c/README.md#break-the-connection-after-acceptance
+[report]: https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/1adc9c4250c9dd6bfd389babc398201da7b51d2c/jobs/report.ts
+[restart]: https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/1adc9c4250c9dd6bfd389babc398201da7b51d2c/verify.mjs
+[reader]: https://github.com/primitivesystemsdev/nextjs-background-jobs/blob/1adc9c4250c9dd6bfd389babc398201da7b51d2c/reader.test.mjs
 
 ## Source and license
 
