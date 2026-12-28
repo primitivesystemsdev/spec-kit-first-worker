@@ -1,0 +1,29 @@
+schema_version: "1.0"
+
+extension:
+  id: first-worker
+  name: First Worker
+  version: "1.0.0"
+  description: "Decide where a long-running calculation belongs, then plan a restart test before choosing infrastructure."
+  author: Primitive Systems
+  repository: https://github.com/primitivesystemsdev/spec-kit-first-worker
+  homepage: https://github.com/primitivesystemsdev/spec-kit-first-worker#readme
+  license: MIT
+
+requires:
+  speckit_version: ">=1.5.1,<2.0.0"
+
+provides:
+  commands:
+    - name: speckit.first-worker.plan
+      description: "Choose where a slow report runs and define the evidence needed to ship it."
+      file: commands/plan.md
+      resources:
+        - references/trial.md
+        - scripts/placement.mjs
+
+tags:
+  - background-jobs
+  - planning
+  - workers
+  - testing
