@@ -52,6 +52,47 @@ the other values too. Never paste actual job inputs into the script.
 If a queue already works, test it instead of creating a new one. The rest
 of this guide is a separate local exercise.
 
+## Can the queue meet the deadline?
+
+Give each report 100 seconds from arrival to completion. Two reports
+arrive together, taking 90 and 20 seconds in that order. With one slot
+the second waits 90 seconds and finishes 10 seconds late.
+
+Use Bash or Zsh, npm 11 and Node 24.24+ on 24.x or 26.15.1+ on 26.x.
+Review [First Worker](https://www.npmjs.com/package/@primitivesystemsdev/first-worker/v/0.54.0)
+and get approval to download and run it in a clean directory.
+
+```sh
+printf '0,90000\n0,20000\n' |
+  npx --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.54.0 --size 100000 2
+```
+
+The arguments set the deadline in milliseconds and the maximum slot count.
+Check `firstOnTimeSlots` and change one thing at a time from the original.
+
+| Change | Expected | Interpretation |
+| --- | --- | --- |
+| None | `2` | Test two slots under load. |
+| Second row becomes `90000,20000` | `1` | One slot suffices when the second request arrives 90 seconds later. |
+| Deadline becomes `89000` | `null` | `lateEvenWithoutWaiting` is 1. The 90-second run alone exceeds 89 seconds. Shorten it or revisit the deadline. |
+
+For your own queue, prepare a private `trace.csv` with up to 10,000 rows
+(256 KiB total). Use `arrivalMs,runMs` without a header. Record whole
+milliseconds since the first arrival and positive runtimes excluding
+queue wait. Preserve arrival order. Omit payloads and identifiers.
+
+After the example succeeds, reuse the cached package offline. Adjust
+the deadline and slot cap for your queue. Stop if npm needs a download.
+
+```sh
+npx --offline --workspaces=false --ignore-scripts --yes @primitivesystemsdev/first-worker@0.54.0 --size 100000 2 < trace.csv
+```
+
+A `null` with `lateEvenWithoutWaiting: 0` only rules out the slot counts
+tested. The replay assumes an empty FIFO queue and fixed runtimes.
+Before setting `existingQueueMeetsDeadline`, compare actual completion
+times against arrival times under representative load.
+
 ## Save a new forecast
 
 This optional trial uses npm 11, Bash or Zsh and Node 24.24+ on 24.x

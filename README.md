@@ -20,6 +20,14 @@ The first case puts the report on a local worker. Changing one fact
 keeps an existing queue. The module also covers inline requests, Web
 Workers, database queues and when to compare hosted execution.
 
+## Will the queue you have be enough?
+
+Two reports take 90 and 20 seconds. Both are due 100 seconds after arrival.
+If they arrive together, the second waits 90 seconds on one worker and
+finishes 10 seconds late. If it arrives 90 seconds later, one worker
+finishes both on time. [Replay both cases and your own timings](references/trial.md#can-the-queue-meet-the-deadline)
+before adding another worker. The replay runs locally.
+
 ## Install in a Spec Kit project
 
 Use [Specify CLI 1.5.1](https://github.com/github/spec-kit/releases/tag/v1.5.1)
@@ -41,12 +49,12 @@ From the target project root, run `specify extension list` and check your
 skills directory for `speckit-first-worker-plan`. Stop if that skill or
 the `first-worker` extension is already present. Choose one install method.
 
-For the [v1.0.0 release](https://github.com/primitivesystemsdev/spec-kit-first-worker/releases/tag/v1.0.0),
+For the [v1.1.0 release](https://github.com/primitivesystemsdev/spec-kit-first-worker/releases/tag/v1.1.0),
 use the command below. Specify asks whether you trust the source. Check the
 URL and the files above before you confirm.
 
 ```sh
-specify extension add first-worker --from https://github.com/primitivesystemsdev/spec-kit-first-worker/releases/download/v1.0.0/first-worker.zip &&
+specify extension add first-worker --from https://github.com/primitivesystemsdev/spec-kit-first-worker/releases/download/v1.1.0/first-worker.zip &&
 specify extension list
 ```
 
@@ -58,7 +66,7 @@ specify extension add --dev "/absolute/path/to/spec-kit-first-worker" &&
 specify extension list
 ```
 
-Expect First Worker 1.0.0 enabled with one command and zero hooks.
+Expect First Worker 1.1.0 enabled with one command and zero hooks.
 For Copilot skills check `.github/skills/speckit-first-worker-plan/SKILL.md`.
 Spec Kit can link the development file to a cache inside the project.
 For Claude Code check `.claude/skills/speckit-first-worker-plan/SKILL.md`.
@@ -110,7 +118,7 @@ Use the unmodified [0.54.0 forecast](references/trial.md#save-a-new-forecast).
 If you lost the save reply, [read the original request](references/trial.md#recover-the-original-forecast)
 first. Stop on any error. Don't create a second forecast to find the first.
 
-Review the check in this repository. It's separate from the v1.0.0 ZIP.
+Review `examples/check-forecast.mjs` in this checkout or the extracted v1.1.0 ZIP.
 In the original private `forecast-worker/` directory, with no worker active,
 review `first-job/route.mjs` and its dependencies. With permission to execute
 those files locally, substitute the absolute path to this checkout and run
@@ -137,7 +145,7 @@ Keep both tasks open until the checks pass in your app.
 
 ## From a local worker plan to a Next.js report
 
-After [planning one report](#plan-one-report) with First Worker 1.0.0,
+After [planning one report](#plan-one-report) with First Worker 1.1.0,
 try this if the app and worker can share a private persistent disk.
 A customer asks for December, loses the reply and comes back to a form
 showing November. Recovery must still produce December. Both files are
