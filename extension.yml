@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: first-worker
   name: First Worker
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Decide where a long-running calculation belongs, then plan a restart test before choosing infrastructure."
   author: Primitive Systems
   repository: https://github.com/primitivesystemsdev/spec-kit-first-worker

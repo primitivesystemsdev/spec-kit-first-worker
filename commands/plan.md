@@ -32,8 +32,11 @@ Use the first supported option below. When a missing fact could change
 the decision, ask for it and stop there. Do not ask for project keys,
 customer records or code uploads.
 
-1. **Existing queue.** If it already meets the deadline, keep it. Test one
-   interrupted request there. Stop before suggesting another stack.
+1. **Existing queue.** Include queue wait in the time to finish. If only
+   timings are available, offer to [replay the queue](references/trial.md#can-the-queue-meet-the-deadline)
+   with permission. Confirm the deadline under load before deciding.
+   If the queue meets it, keep it and test one interrupted request there.
+   Stop before suggesting another stack.
 2. **Inline.** Keep the calculation in the request if it fits the budget
    and can stop with the request. Test the largest input under load.
 3. **Browser.** Use a Web Worker only if the user can see the code and
