@@ -9,7 +9,8 @@ First Worker is a [Spec Kit extension](https://github.com/github/spec-kit/blob/v
 from Primitive Systems. It adds one planning command and no hooks.
 You can use the decision guide without a Primitive account or Node.js.
 
-Already chose a local worker? [Run a Next.js report and test recovery](#from-a-local-worker-plan-to-a-nextjs-report).
+Already saved the forecast? [Check the owner and changed input](#check-the-owner-and-changed-input)
+without a second submission. For Next.js, [test a December report](#from-a-local-worker-plan-to-a-nextjs-report).
 
 ## Try the decision offline
 
@@ -63,6 +64,10 @@ Spec Kit can link the development file to a cache inside the project.
 For Claude Code check `.claude/skills/speckit-first-worker-plan/SKILL.md`.
 For Codex check `.agents/skills/speckit-first-worker-plan/SKILL.md`.
 Look for `references/trial.md` and `scripts/placement.mjs` beside the skill.
+If Copilot follows the development link into `.specify-dev/`, the resources
+can be missing there. From the project root, use
+`.specify/extensions/first-worker/references/trial.md` and
+`.specify/extensions/first-worker/scripts/placement.mjs`.
 
 ## Plan one report
 
@@ -92,6 +97,43 @@ exercise downloads a package and writes a local queue after approval.
 To remove the extension, review local changes first and run
 `specify extension remove first-worker`. Keep the original forecast folder
 if you need to [check an earlier save](references/trial.md#recover-the-original-forecast).
+
+## Check the owner and changed input
+
+The plan asks what happens when the customer changes the form or a
+different owner visits. Editing `sample.json` stops the demo before the
+handler runs. [This check](examples/check-forecast.mjs) changes stock
+from 350 to 351 in memory and reads the original ID through the generated
+handler. It sends no POST and starts no worker.
+
+Use the unmodified [0.54.0 forecast](references/trial.md#save-a-new-forecast).
+If you lost the save reply, [read the original request](references/trial.md#recover-the-original-forecast)
+first. Stop on any error. Don't create a second forecast to find the first.
+
+Review the check in this repository. It's separate from the v1.0.0 ZIP.
+In the original private `forecast-worker/` directory, with no worker active,
+review `first-job/route.mjs` and its dependencies. With permission to execute
+those files locally, substitute the absolute path to this checkout and run
+in Bash or Zsh with Node 24.24+ on 24.x or 26.15.1+ on 26.x.
+
+```sh
+node --input-type=module < "/absolute/path/to/spec-kit-first-worker/examples/check-forecast.mjs"
+```
+
+Expect the original status (202 pending or 200 succeeded), 409 for the
+changed input and 404 for the other owner. The final read checks that
+the original still matches. For pending work, [finish only the saved ID](references/trial.md#recover-the-original-forecast)
+with separate approval, then repeat the check after restarting your terminal.
+Removing the extension leaves this external queue and check usable.
+
+The identities and approval lookup are simulated. Ask for this test in
+your feature spec before planning. Give the tasks step the following
+acceptance criteria for your own application.
+
+- [ ] T001 [US1] In the report GET handler, authenticate on every lookup. Load the owner's original ID, revision and exact approved input bytes from server storage.
+- [ ] T002 [US1] In the route test, drop the 202 reply, reopen the app, check the changed input and a second signed-in owner, then verify the original result. Expect one saved request.
+
+Keep both tasks open until the checks pass in your app.
 
 ## From a local worker plan to a Next.js report
 
